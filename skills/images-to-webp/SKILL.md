@@ -3,61 +3,62 @@ name: images-to-webp
 description: Convert images (PNG, JPG/JPEG, BMP, TIFF, GIF) to WebP using scripts/convert_to_webp.py, preserving transparency and exact dimensions. Use when the user asks to convert, compress, or change images to WebP. Convierte imágenes a WebP con Pillow, conservando el canal alfa y las dimensiones exactas.
 ---
 
-# Conversión de imágenes a WebP
+# Images to WebP
 
-Herramienta reutilizable: **no recrees el conversor**, ejecuta el script incluido
-en esta skill (`scripts/convert_to_webp.py`). Las rutas de esta skill son
-relativas al directorio que contiene este `SKILL.md`.
+Reusable tool: **do not recreate the converter** — run the script included in
+this skill (`scripts/convert_to_webp.py`). Paths inside this skill are relative
+to the directory containing this `SKILL.md`.
 
-## Flujo de trabajo
+## Workflow
 
-1. Confirma el directorio fuente con las imágenes (por defecto: el actual) y,
-   si el usuario lo indica, el destino (por defecto: `<fuente>/Conversion`).
-2. Comprueba que Pillow está disponible:
+1. Confirm the source directory holding the images (default: the current one)
+   and, if the user specifies, the destination (default:
+   `<source>/Conversion`).
+2. Make sure Pillow is available:
 
    ```bash
    python3 -c "import PIL" 2>/dev/null || pip install pillow
    ```
 
-3. Ejecuta el script (ajusta las rutas al directorio real de esta skill):
+3. Run the script (adjust the path to this skill's real directory):
 
    ```bash
    python3 scripts/convert_to_webp.py
    ```
 
-   Cada imagen soportada se convierte a `<fuente>/Conversion/<nombre>.webp`.
-4. Informa al usuario del resumen impreso por el script (convertidas / fallos)
-   y de la carpeta de salida.
+   Every supported image is converted to `<source>/Conversion/<name>.webp`.
+4. Report to the user the summary printed by the script (converted / failed)
+   and the output folder.
 
-## Opciones del script
+## Script options
 
-| Flag | Descripción | Por defecto |
-|------|-------------|-------------|
-| `-s, --source DIR` | Directorio con las imágenes | directorio actual |
-| `-o, --output DIR` | Carpeta destino | `<source>/Conversion` |
-| `-q, --quality INT` | Calidad WebP (1–100) | `95` |
-| `--lossless` | WebP sin pérdida (más fiel, más pesado) | no |
-| `-e, --ext EXT [EXT]` | Extensiones a convertir | `png jpg jpeg bmp tiff tif gif` |
-| `--recursive` | Incluir subcarpetas | no |
-| `--quiet` | Solo avisos de error | no |
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-s, --source DIR` | Directory with the images | current directory |
+| `-o, --output DIR` | Destination folder | `<source>/Conversion` |
+| `-q, --quality INT` | WebP quality (1–100) | `95` |
+| `--lossless` | Lossless WebP (more faithful, larger) | no |
+| `-e, --ext EXT [EXT]` | Extensions to convert | `png jpg jpeg bmp tiff tif gif` |
+| `--recursive` | Include subfolders | no |
+| `--quiet` | Only error warnings | no |
 
-Ejemplos:
+Examples:
 
 ```bash
-# Carpeta y salida concretas, calidad 80:
+# Specific source and output folders, quality 80:
 python3 scripts/convert_to_webp.py -s ./imgs -o ./out -q 80
 
-# Solo JPG y PNG, sin pérdida y con subcarpetas:
+# JPG and PNG only, lossless, including subfolders:
 python3 scripts/convert_to_webp.py -e jpg jpeg png --lossless --recursive
 ```
 
-## Notas
+## Notes
 
-- Se conservan el canal alfa (transparencia) y las dimensiones exactas.
-- GIF animados / TIFF multipágina: se convierte el **primer plano/cuadro** a
-  WebP estático (WebP estándar).
-- Colisiones de nombre base (p. ej. `foto.png` y `foto.jpg`) se resuelven:
+- The alpha channel (transparency) and the exact dimensions are preserved.
+- Animated GIFs / multipage TIFFs: the **first frame** is converted to static
+  WebP (standard WebP).
+- Base-name collisions (e.g. `foto.png` and `foto.jpg`) are resolved:
   `foto.webp`, `foto_jpg.webp`, `foto_2.webp`…
-- Es **idempotente**: sobreescribe los `.webp` existentes y omite automáticamente
-  la carpeta de salida para no re-procesar lo generado.
-- El script falla (código de salida 1) si alguna imagen no se pudo convertir.
+- **Idempotent**: overwrites existing `.webp` files and automatically skips the
+  output folder so generated files are not re-processed.
+- The script exits with code 1 if any image fails to convert.
