@@ -24,7 +24,7 @@ images-to-webp/
 Opción A — skill global (disponible en todos tus proyectos):
 
 ```bash
-git clone <url-del-repo> ~/.config/opencode/skills/images-to-webp
+git clone https://github.com/carlosmca44/image-to-webp.git ~/.config/opencode/skills/images-to-webp
 ```
 
 Opción B — skill por proyecto (dentro del proyecto que la use):
