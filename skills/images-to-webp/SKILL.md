@@ -1,6 +1,6 @@
 ---
-name: Imágenes a WebP
-description: Convierte imágenes (PNG, JPG/JPEG, BMP, TIFF, GIF) a WebP usando el script scripts/convert_to_webp.py. Úsala cuando el usuario pida convertir, pasar o comprimir imágenes al formato WebP.
+name: images-to-webp
+description: Convert images (PNG, JPG/JPEG, BMP, TIFF, GIF) to WebP using scripts/convert_to_webp.py, preserving transparency and exact dimensions. Use when the user asks to convert, compress, or change images to WebP. Convierte imágenes a WebP con Pillow, conservando el canal alfa y las dimensiones exactas.
 ---
 
 # Conversión de imágenes a WebP
